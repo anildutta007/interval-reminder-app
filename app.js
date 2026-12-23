@@ -557,13 +557,13 @@ class DataStore {
     }
 
     // LocalStorage fallback
-    const raw = localStorage.getItem('pulseremind_profiles');
-    if (raw) {
-      try {
+    try {
+      const raw = localStorage.getItem('pulseremind_profiles');
+      if (raw) {
         this.profiles = JSON.parse(raw);
         return this.profiles;
-      } catch (e) {}
-    }
+      }
+    } catch (e) {}
 
     // Default Profile
     const defaultProfile = {
@@ -588,7 +588,9 @@ class DataStore {
   }
 
   saveProfilesLocal() {
-    localStorage.setItem('pulseremind_profiles', JSON.stringify(this.profiles));
+    try {
+      localStorage.setItem('pulseremind_profiles', JSON.stringify(this.profiles));
+    } catch (e) {}
   }
 
   async verifyPin(profileId, pin) {
@@ -780,13 +782,13 @@ class DataStore {
     }
 
     // Local fallback
-    const raw = localStorage.getItem(`pulseremind_tasks_${profileId}`);
-    if (raw) {
-      try {
+    try {
+      const raw = localStorage.getItem(`pulseremind_tasks_${profileId}`);
+      if (raw) {
         this.tasks = JSON.parse(raw);
         return this.tasks;
-      } catch (e) {}
-    }
+      }
+    } catch (e) {}
 
     // Default tasks
     this.tasks = this.getDefaultTasksForProfile(profileId);
@@ -796,7 +798,9 @@ class DataStore {
 
   saveTasksLocal() {
     if (this.currentProfile) {
-      localStorage.setItem(`pulseremind_tasks_${this.currentProfile.id}`, JSON.stringify(this.tasks));
+      try {
+        localStorage.setItem(`pulseremind_tasks_${this.currentProfile.id}`, JSON.stringify(this.tasks));
+      } catch (e) {}
     }
   }
 
@@ -1696,7 +1700,10 @@ class PulseRemindApp {
     await this.dataStore.loadProfiles();
 
     // 3. Determine current profile
-    const storedProfId = localStorage.getItem('pulseremind_active_profile_id');
+    let storedProfId = null;
+    try {
+      storedProfId = localStorage.getItem('pulseremind_active_profile_id');
+    } catch (e) {}
     let profile = this.dataStore.profiles.find(p => p.id === storedProfId);
     if (!profile) profile = this.dataStore.profiles[0];
     this.setCurrentProfile(profile);
@@ -1721,7 +1728,10 @@ class PulseRemindApp {
     this.updateVoiceLangUI();
 
     // 8. Ask user to choose alarm voice language (English / Hindi / Punjabi) if first time
-    const hasChosenVoice = localStorage.getItem('pulseremind_user_chose_voice_lang');
+    let hasChosenVoice = null;
+    try {
+      hasChosenVoice = localStorage.getItem('pulseremind_user_chose_voice_lang');
+    } catch (e) {}
     if (!hasChosenVoice) {
       setTimeout(() => {
         this.openVoiceLanguageModal();
@@ -1738,14 +1748,16 @@ class PulseRemindApp {
   }
 
   setupAudioUnlockTrigger() {
-    const unlockOnFirstClick = () => {
+    const unlockOnFirstInteraction = () => {
       this.sound.initAudio();
       this.updateAudioIndicator();
-      window.removeEventListener('click', unlockOnFirstClick);
-      window.removeEventListener('keydown', unlockOnFirstClick);
+      window.removeEventListener('click', unlockOnFirstInteraction);
+      window.removeEventListener('touchend', unlockOnFirstInteraction);
+      window.removeEventListener('keydown', unlockOnFirstInteraction);
     };
-    window.addEventListener('click', unlockOnFirstClick);
-    window.addEventListener('keydown', unlockOnFirstClick);
+    window.addEventListener('click', unlockOnFirstInteraction);
+    window.addEventListener('touchend', unlockOnFirstInteraction, { passive: true });
+    window.addEventListener('keydown', unlockOnFirstInteraction);
 
     this.sound.onUnlocked(() => {
       this.updateAudioIndicator();
@@ -1835,10 +1847,14 @@ class PulseRemindApp {
 
   setCurrentProfile(profile) {
     this.dataStore.currentProfile = profile;
-    localStorage.setItem('pulseremind_active_profile_id', profile.id);
+    try {
+      localStorage.setItem('pulseremind_active_profile_id', profile.id);
+    } catch (e) {}
     if (profile.voiceLang) {
       this.selectedVoiceLang = profile.voiceLang;
-      localStorage.setItem('pulseremind_voice_lang', profile.voiceLang);
+      try {
+        localStorage.setItem('pulseremind_voice_lang', profile.voiceLang);
+      } catch (e) {}
     }
     if (profile.volume !== undefined) {
       this.sound.setVolume(profile.volume);
@@ -1906,7 +1922,11 @@ class PulseRemindApp {
 
   updateVoiceLangUI() {
     const prof = this.dataStore.currentProfile;
-    const currentLang = (prof && prof.voiceLang) || localStorage.getItem('pulseremind_voice_lang') || this.selectedVoiceLang || 'en';
+    let storedLang = null;
+    try {
+      storedLang = localStorage.getItem('pulseremind_voice_lang');
+    } catch (e) {}
+    const currentLang = (prof && prof.voiceLang) || storedLang || this.selectedVoiceLang || 'en';
     this.selectedVoiceLang = currentLang;
 
     // 1. Update Header Button Label
@@ -1931,7 +1951,11 @@ class PulseRemindApp {
     if (!modal) return;
 
     const prof = this.dataStore.currentProfile;
-    const currentLang = (prof && prof.voiceLang) || localStorage.getItem('pulseremind_voice_lang') || this.selectedVoiceLang || 'en';
+    let storedLang = null;
+    try {
+      storedLang = localStorage.getItem('pulseremind_voice_lang');
+    } catch (e) {}
+    const currentLang = (prof && prof.voiceLang) || storedLang || this.selectedVoiceLang || 'en';
     this.pendingVoiceLang = currentLang;
 
     this.selectVoiceLangOption(currentLang);
@@ -1941,6 +1965,9 @@ class PulseRemindApp {
   }
 
   closeVoiceLanguageModal() {
+    try {
+      localStorage.setItem('pulseremind_user_chose_voice_lang', 'true');
+    } catch (e) {}
     const modal = document.getElementById('voiceLanguageModal');
     if (modal) {
       modal.classList.add('hidden');
@@ -1967,8 +1994,10 @@ class PulseRemindApp {
       if (check) {
         if (l === lang) {
           check.classList.remove('hidden');
+          check.classList.add('inline-flex');
         } else {
           check.classList.add('hidden');
+          check.classList.remove('inline-flex');
         }
       }
     });
@@ -1985,23 +2014,37 @@ class PulseRemindApp {
   async confirmVoiceLanguageChoice() {
     const chosenLang = this.pendingVoiceLang || 'en';
     this.selectedVoiceLang = chosenLang;
-    localStorage.setItem('pulseremind_user_chose_voice_lang', 'true');
-    localStorage.setItem('pulseremind_voice_lang', chosenLang);
+    try {
+      localStorage.setItem('pulseremind_user_chose_voice_lang', 'true');
+      localStorage.setItem('pulseremind_voice_lang', chosenLang);
+    } catch (e) {}
+
+    // Close modal immediately so mobile browsers never block on network latency
+    this.closeVoiceLanguageModal();
 
     const prof = this.dataStore.currentProfile;
     if (prof) {
       prof.voiceLang = chosenLang;
-      await this.dataStore.updateProfile(prof.id, { voiceLang: chosenLang });
     }
 
-    this.closeVoiceLanguageModal();
     this.updateVoiceLangUI();
     this.showToast(`Voice set to ${this.getVoiceLangDisplayName(chosenLang)}!`);
 
     // Voice greeting confirmation
     setTimeout(() => {
-      this.previewVoice(chosenLang);
+      try {
+        this.previewVoice(chosenLang);
+      } catch (e) {}
     }, 200);
+
+    // Persist preference to backend asynchronously in background
+    if (prof) {
+      try {
+        await this.dataStore.updateProfile(prof.id, { voiceLang: chosenLang });
+      } catch (e) {
+        console.warn('Background profile voiceLang sync warning:', e);
+      }
+    }
   }
 
   // ==========================================

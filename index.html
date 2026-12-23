@@ -41,17 +41,16 @@
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
 
   <!-- Custom CSS -->
-  <link rel="stylesheet" href="/static/styles.css">
   <link rel="stylesheet" href="styles.css">
 </head>
 
-<body class="bg-slate-950 text-slate-100 min-h-screen font-sans antialiased selection:bg-sky-500 selection:text-white">
+<body class="bg-slate-950 text-slate-100 min-h-screen font-sans antialiased selection:bg-sky-500 selection:text-white overflow-x-hidden">
 
   <!-- ========================================================= -->
   <!-- 1. ACTIVE ALARM MODAL (HEADS-UP ALERT DISPLAY)             -->
   <!-- ========================================================= -->
-  <div id="activeAlarmModal" class="fixed inset-0 z-[99999] hidden items-center justify-center p-4 bg-slate-950/95 backdrop-blur-2xl">
-    <div class="w-full max-w-lg rounded-3xl p-8 glass-panel shadow-2xl border-2 border-sky-500 text-center relative overflow-hidden alarm-modal-bounce">
+  <div id="activeAlarmModal" class="fixed inset-0 z-[99999] hidden items-center justify-center p-3 sm:p-4 bg-slate-950/95 backdrop-blur-2xl overflow-y-auto overscroll-contain">
+    <div class="w-full max-w-lg rounded-3xl p-5 sm:p-8 glass-panel shadow-2xl border-2 border-sky-500 text-center relative max-h-[88vh] max-h-[88dvh] overflow-y-auto alarm-modal-bounce">
       
       <!-- Pulsing Rings Background -->
       <div class="w-28 h-28 mx-auto mb-6 rounded-full bg-gradient-to-tr from-sky-500 to-indigo-600 flex items-center justify-center text-5xl shadow-2xl shadow-sky-500/50 alarm-pulsing ring-8 ring-sky-500/20">
@@ -119,19 +118,19 @@
   <!-- 3. TOP NAVIGATION HEADER                                  -->
   <!-- ========================================================= -->
   <header class="sticky top-0 z-40 bg-slate-950/85 backdrop-blur-xl border-b border-slate-800/80">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2.5 min-h-[4.5rem] flex flex-wrap items-center justify-between gap-2 sm:gap-4">
       
       <!-- Brand & Title -->
-      <div class="flex items-center gap-3.5">
-        <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-sky-500 to-indigo-600 flex items-center justify-center text-2xl shadow-lg shadow-sky-500/25 ring-2 ring-sky-400/20">
+      <div class="flex items-center gap-2.5 sm:gap-3.5">
+        <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-tr from-sky-500 to-indigo-600 flex items-center justify-center text-xl sm:text-2xl shadow-lg shadow-sky-500/25 ring-2 ring-sky-400/20">
           ⏰
         </div>
         <div>
           <div class="flex items-center gap-2">
-            <h1 class="text-xl font-bold font-display tracking-tight text-white">PulseRemind</h1>
+            <h1 class="text-lg sm:text-xl font-bold font-display tracking-tight text-white">PulseRemind</h1>
             <span class="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-sky-950 text-sky-400 border border-sky-800">v1.0</span>
           </div>
-          <p class="text-xs text-slate-400">Automated Interval Alarms & Habit Routines</p>
+          <p class="hidden sm:block text-xs text-slate-400">Automated Interval Alarms & Habit Routines</p>
         </div>
       </div>
 
@@ -160,7 +159,7 @@
       </div>
 
       <!-- Right Controls: Background Daemon Badge, Audio Status, Volume, Profile, Lock -->
-      <div class="flex items-center gap-2.5">
+      <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
 
         <!-- Web Browser Active Status Badge -->
         <div class="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-sky-950/60 text-sky-300 border border-sky-700/60" title="Keep this browser tab open to run your interval task alarms, chimes, and spoken voice announcements.">
@@ -933,8 +932,8 @@
   <!-- ========================================================= -->
   <!-- 8. CREATE NEW PROFILE MODAL                               -->
   <!-- ========================================================= -->
-  <div id="createProfileModal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-slate-950/90 backdrop-blur-xl">
-    <div class="w-full max-w-sm rounded-3xl p-6 glass-panel shadow-2xl border border-slate-700">
+  <div id="createProfileModal" class="fixed inset-0 z-[60] hidden items-center justify-center p-3 sm:p-4 bg-slate-950/90 backdrop-blur-xl overflow-y-auto overscroll-contain">
+    <div class="w-full max-w-sm rounded-3xl p-5 sm:p-6 glass-panel shadow-2xl border border-slate-700 max-h-[88vh] max-h-[88dvh] overflow-y-auto">
       
       <div class="flex items-center justify-between pb-3 border-b border-slate-800 mb-4">
         <h2 class="text-lg font-bold font-display text-white">Create New Profile</h2>
@@ -975,64 +974,75 @@
   <!-- ========================================================= -->
   <!-- 9. VOICE LANGUAGE SELECTION MODAL (ENGLISH / HINDI / PUNJABI) -->
   <!-- ========================================================= -->
-  <div id="voiceLanguageModal" class="fixed inset-0 z-[70] hidden items-center justify-center p-4 bg-slate-950/90 backdrop-blur-2xl">
-    <div class="w-full max-w-lg rounded-3xl p-6 sm:p-8 glass-panel shadow-2xl border-2 border-indigo-500/50 text-center relative overflow-hidden">
+  <div id="voiceLanguageModal" onclick="if(event.target===this && window.app) window.app.closeVoiceLanguageModal()" class="fixed inset-0 z-[70] hidden items-center justify-center p-3 sm:p-4 bg-slate-950/90 backdrop-blur-2xl overflow-y-auto overscroll-contain">
+    <div class="w-full max-w-lg rounded-3xl p-4 sm:p-7 glass-panel shadow-2xl border-2 border-indigo-500/50 text-center relative max-h-[88vh] max-h-[88dvh] overflow-y-auto my-auto">
       
-      <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-indigo-500/20 border border-indigo-500/30 flex items-center justify-center text-3xl shadow-lg shadow-indigo-500/20">
+      <!-- Top-Right Close Button (Mobile & Desktop Escape Hatch) -->
+      <button type="button" onclick="window.app.closeVoiceLanguageModal()" aria-label="Close voice selection" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-slate-800/90 hover:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center text-sm cursor-pointer touch-manipulation">
+        ✕
+      </button>
+
+      <div class="w-11 h-11 sm:w-14 sm:h-14 mx-auto mb-2.5 sm:mb-3.5 rounded-2xl bg-indigo-500/20 border border-indigo-500/30 flex items-center justify-center text-2xl sm:text-3xl shadow-lg shadow-indigo-500/20">
         🗣️
       </div>
 
-      <h2 class="text-2xl font-extrabold font-display text-white mb-1">
+      <h2 class="text-lg sm:text-2xl font-extrabold font-display text-white mb-1 px-6">
         Choose Your Alarm Voice Language
       </h2>
-      <p class="text-xs text-slate-300 mb-6 max-w-md mx-auto">
-        Which language would you like PulseRemind to speak aloud for your task reminders? You can change this anytime.
+      <p class="text-[11px] sm:text-xs text-slate-300 mb-3.5 sm:mb-5 max-w-md mx-auto">
+        Select a voice language below and tap <strong class="text-white">Confirm &amp; Continue</strong>. You can change this anytime.
       </p>
 
-      <!-- 3 Primary Language Choice Cards -->
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 mb-5 text-left">
+      <!-- 3 Primary Language Choice Cards (Compact rows on iPhone, 3 columns on desktop) -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3.5 mb-3.5 sm:mb-5 text-left">
         
         <!-- Option 1: English -->
-        <div onclick="window.app.selectVoiceLangOption('en')" id="voiceCard-en" class="voice-lang-card p-4 rounded-2xl border-2 border-slate-700 bg-slate-900/80 hover:border-indigo-400 hover:bg-slate-800/80 cursor-pointer transition flex flex-col justify-between group">
-          <div>
-            <div class="flex items-center justify-between mb-2">
+        <div onclick="window.app.selectVoiceLangOption('en')" id="voiceCard-en" class="voice-lang-card p-3 sm:p-4 rounded-2xl border-2 border-slate-700 bg-slate-900/80 hover:border-indigo-400 hover:bg-slate-800/80 cursor-pointer transition flex sm:flex-col items-center sm:items-stretch justify-between gap-2.5 sm:gap-0 group touch-manipulation">
+          <div class="flex sm:block items-center gap-2.5 min-w-0 flex-1">
+            <div class="flex items-center justify-between sm:mb-2 shrink-0 gap-1.5">
               <span class="text-2xl">🇬🇧</span>
-              <span id="voiceCheck-en" class="voice-check hidden w-5 h-5 rounded-full bg-indigo-600 text-white text-[11px] font-bold flex items-center justify-center">✓</span>
+              <span id="voiceCheck-en" class="voice-check hidden w-5 h-5 rounded-full bg-indigo-600 text-white text-[11px] font-bold items-center justify-center">✓</span>
             </div>
-            <div class="font-bold text-white text-base group-hover:text-indigo-300 transition">English</div>
-            <p class="text-[11px] text-slate-400 mt-1">Clear British, American or Indian English voice.</p>
+            <div class="min-w-0">
+              <div class="font-bold text-white text-sm sm:text-base group-hover:text-indigo-300 transition">English</div>
+              <p class="text-[11px] text-slate-400 sm:mt-1 leading-snug">Clear British, US or Indian English voice.</p>
+            </div>
           </div>
-          <button type="button" onclick="event.stopPropagation(); window.app.previewVoice('en')" class="mt-3 w-full py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-[11px] font-semibold text-sky-300 flex items-center justify-center gap-1 cursor-pointer">
+          <button type="button" onclick="event.stopPropagation(); window.app.previewVoice('en')" class="shrink-0 sm:mt-3 px-3 sm:px-0 sm:w-full py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-[11px] font-semibold text-sky-300 flex items-center justify-center gap-1 cursor-pointer touch-manipulation">
             <span>🔊</span> Listen
           </button>
         </div>
 
         <!-- Option 2: Hindi -->
-        <div onclick="window.app.selectVoiceLangOption('hi')" id="voiceCard-hi" class="voice-lang-card p-4 rounded-2xl border-2 border-slate-700 bg-slate-900/80 hover:border-indigo-400 hover:bg-slate-800/80 cursor-pointer transition flex flex-col justify-between group">
-          <div>
-            <div class="flex items-center justify-between mb-2">
+        <div onclick="window.app.selectVoiceLangOption('hi')" id="voiceCard-hi" class="voice-lang-card p-3 sm:p-4 rounded-2xl border-2 border-slate-700 bg-slate-900/80 hover:border-indigo-400 hover:bg-slate-800/80 cursor-pointer transition flex sm:flex-col items-center sm:items-stretch justify-between gap-2.5 sm:gap-0 group touch-manipulation">
+          <div class="flex sm:block items-center gap-2.5 min-w-0 flex-1">
+            <div class="flex items-center justify-between sm:mb-2 shrink-0 gap-1.5">
               <span class="text-2xl">🇮🇳</span>
-              <span id="voiceCheck-hi" class="voice-check hidden w-5 h-5 rounded-full bg-indigo-600 text-white text-[11px] font-bold flex items-center justify-center">✓</span>
+              <span id="voiceCheck-hi" class="voice-check hidden w-5 h-5 rounded-full bg-indigo-600 text-white text-[11px] font-bold items-center justify-center">✓</span>
             </div>
-            <div class="font-bold text-white text-base group-hover:text-indigo-300 transition">हिंदी (Hindi)</div>
-            <p class="text-[11px] text-slate-400 mt-1">स्पष्ट, मधुर और प्राकृतिक हिंदी आवाज़।</p>
+            <div class="min-w-0">
+              <div class="font-bold text-white text-sm sm:text-base group-hover:text-indigo-300 transition">हिंदी (Hindi)</div>
+              <p class="text-[11px] text-slate-400 sm:mt-1 leading-snug">स्पष्ट, मधुर और प्राकृतिक हिंदी आवाज़।</p>
+            </div>
           </div>
-          <button type="button" onclick="event.stopPropagation(); window.app.previewVoice('hi')" class="mt-3 w-full py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-[11px] font-semibold text-emerald-300 flex items-center justify-center gap-1 cursor-pointer">
+          <button type="button" onclick="event.stopPropagation(); window.app.previewVoice('hi')" class="shrink-0 sm:mt-3 px-3 sm:px-0 sm:w-full py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-[11px] font-semibold text-emerald-300 flex items-center justify-center gap-1 cursor-pointer touch-manipulation">
             <span>🔊</span> सुनें
           </button>
         </div>
 
         <!-- Option 3: Punjabi -->
-        <div onclick="window.app.selectVoiceLangOption('pa')" id="voiceCard-pa" class="voice-lang-card p-4 rounded-2xl border-2 border-slate-700 bg-slate-900/80 hover:border-indigo-400 hover:bg-slate-800/80 cursor-pointer transition flex flex-col justify-between group">
-          <div>
-            <div class="flex items-center justify-between mb-2">
+        <div onclick="window.app.selectVoiceLangOption('pa')" id="voiceCard-pa" class="voice-lang-card p-3 sm:p-4 rounded-2xl border-2 border-slate-700 bg-slate-900/80 hover:border-indigo-400 hover:bg-slate-800/80 cursor-pointer transition flex sm:flex-col items-center sm:items-stretch justify-between gap-2.5 sm:gap-0 group touch-manipulation">
+          <div class="flex sm:block items-center gap-2.5 min-w-0 flex-1">
+            <div class="flex items-center justify-between sm:mb-2 shrink-0 gap-1.5">
               <span class="text-2xl">🌾</span>
-              <span id="voiceCheck-pa" class="voice-check hidden w-5 h-5 rounded-full bg-indigo-600 text-white text-[11px] font-bold flex items-center justify-center">✓</span>
+              <span id="voiceCheck-pa" class="voice-check hidden w-5 h-5 rounded-full bg-indigo-600 text-white text-[11px] font-bold items-center justify-center">✓</span>
             </div>
-            <div class="font-bold text-white text-base group-hover:text-indigo-300 transition">ਪੰਜਾਬੀ (Punjabi)</div>
-            <p class="text-[11px] text-slate-400 mt-1">ਸਪੱਸ਼ਟ, ਮਿੱਠੀ ਅਤੇ ਆਸਾਨ ਪੰਜਾਬੀ ਆਵਾਜ਼।</p>
+            <div class="min-w-0">
+              <div class="font-bold text-white text-sm sm:text-base group-hover:text-indigo-300 transition">ਪੰਜਾਬੀ (Punjabi)</div>
+              <p class="text-[11px] text-slate-400 sm:mt-1 leading-snug">ਸਪੱਸ਼ਟ, ਮਿੱਠੀ ਅਤੇ ਆਸਾਨ ਪੰਜਾਬੀ ਆਵਾਜ਼।</p>
+            </div>
           </div>
-          <button type="button" onclick="event.stopPropagation(); window.app.previewVoice('pa')" class="mt-3 w-full py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-[11px] font-semibold text-amber-300 flex items-center justify-center gap-1 cursor-pointer">
+          <button type="button" onclick="event.stopPropagation(); window.app.previewVoice('pa')" class="shrink-0 sm:mt-3 px-3 sm:px-0 sm:w-full py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-[11px] font-semibold text-amber-300 flex items-center justify-center gap-1 cursor-pointer touch-manipulation">
             <span>🔊</span> ਸੁਣੋ
           </button>
         </div>
@@ -1040,24 +1050,24 @@
       </div>
 
       <!-- Bilingual Alternatives -->
-      <div class="p-3 rounded-2xl bg-slate-900/60 border border-slate-800/80 mb-5 flex flex-wrap items-center justify-center gap-4 text-xs text-slate-300">
-        <label class="flex items-center gap-2 cursor-pointer hover:text-white">
+      <div class="p-2.5 sm:p-3 rounded-2xl bg-slate-900/60 border border-slate-800/80 mb-3.5 sm:mb-5 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs text-slate-300">
+        <label class="flex items-center gap-2 cursor-pointer hover:text-white touch-manipulation">
           <input type="radio" name="quickVoiceLangModalRadio" value="both" onchange="window.app.selectVoiceLangOption('both')" class="accent-indigo-500">
-          <span>🌐 English + Hindi (Bilingual)</span>
+          <span>🌐 English + Hindi</span>
         </label>
-        <label class="flex items-center gap-2 cursor-pointer hover:text-white">
+        <label class="flex items-center gap-2 cursor-pointer hover:text-white touch-manipulation">
           <input type="radio" name="quickVoiceLangModalRadio" value="en_pa" onchange="window.app.selectVoiceLangOption('en_pa')" class="accent-indigo-500">
-          <span>🌐 English + Punjabi (Bilingual)</span>
+          <span>🌐 English + Punjabi</span>
         </label>
       </div>
 
-      <!-- Action Buttons -->
-      <div class="flex items-center justify-center gap-3">
-        <button type="button" onclick="window.app.closeVoiceLanguageModal()" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold cursor-pointer">
-          Keep Current
+      <!-- Action Buttons (Always visible & sticky at bottom on mobile) -->
+      <div class="sticky bottom-0 pt-2 pb-0.5 bg-slate-900/95 sm:bg-transparent backdrop-blur-md sm:backdrop-blur-none flex items-center justify-center gap-2.5 sm:gap-3">
+        <button type="button" onclick="window.app.closeVoiceLanguageModal()" class="px-4 sm:px-5 py-2.5 sm:py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold cursor-pointer touch-manipulation">
+          Skip / Default
         </button>
-        <button type="button" onclick="window.app.confirmVoiceLanguageChoice()" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-sky-600 hover:from-indigo-500 hover:to-sky-500 text-white text-xs font-bold shadow-lg shadow-indigo-600/30 cursor-pointer">
-          Confirm Voice Language
+        <button type="button" onclick="window.app.confirmVoiceLanguageChoice()" class="flex-1 sm:flex-none px-5 sm:px-6 py-2.5 sm:py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-sky-600 hover:from-indigo-500 hover:to-sky-500 text-white text-xs sm:text-sm font-bold shadow-lg shadow-indigo-600/30 cursor-pointer touch-manipulation">
+          Confirm &amp; Continue →
         </button>
       </div>
 
@@ -1065,7 +1075,6 @@
   </div>
 
   <!-- Scripts -->
-  <script src="/static/app.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
